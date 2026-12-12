@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Landlord Mobile Application — Mohammad Daoud</title>
-  <meta name="description" content="A mobile application built for a 100+ unit rental portfolio, with a locally-hosted server, secure auth, and full-stack development." />
+  <title>Summit Secure Tenant Portal — Mohammad Daoud</title>
+  <meta name="description" content="Summit: a resident and property-manager portal for a 100+ unit rental portfolio, built by an NMSU student team (React, Express, PostgreSQL, Plaid)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
@@ -35,46 +35,81 @@
   <main class="container">
     <header class="project-header">
       <a class="back-link" href="../index.html#projects">&larr; Back to projects</a>
-      <h1>Summit — Landlord Mobile Application</h1>
-      <p class="project-meta">New Mexico State University · Sep 2026 – Present · Full Stack, Mobile</p>
-      <!-- TODO: replace with a real screenshot once available -->
-      <div class="image-overlay-wrap">
-        <img class="hero-image" src="../assets/img/landlord-under-construction.png" alt="Landlord Mobile Application — under construction" />
-        <span class="overlay-label">Under Construction</span>
-      </div>
+      <h1>Summit — Secure Tenant Portal</h1>
+      <p class="project-meta">New Mexico State University · Sep 2026 – Present · React, TypeScript, Express, PostgreSQL</p>
+      <img class="hero-image" src="../assets/summit/Summit_Hero.jpg" alt="Summit Secure Tenant Portal: the property manager dashboard and the resident home screen" />
     </header>
 
     <div class="link-row">
-      <!-- TODO: add a GitHub repo or live demo link once available -->
-      <span class="muted">Links coming soon.</span>
+      <a class="btn" href="https://github.com/mdaoud1/Secure-Tenant-Portal" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
     </div>
 
     <div class="project-body">
       <h2>Overview</h2>
       <p>
-        Summit is a mobile application built for a 100+ unit rental portfolio, developed with a team of CS
-        students at New Mexico State University. The team contributed to both the backend and frontend,
-        keeping the pieces integrated for a seamless user experience, and the app uses secure authentication
-        and authorization mechanisms to protect user data and privacy. The client's data lives on a locally
-        hosted server that I designed and maintain, enabling secure storage and retrieval.
+        Summit is a resident and property-manager portal for a 100+ unit rental portfolio, built by a team of CS
+        students at New Mexico State University for a real client, Summit Property Management. It replaces a mix
+        of RentRedi and spreadsheets with one place for everyone. Residents see their unit, balance and full rent
+        ledger, pay rent by bank transfer through Plaid, and file and follow maintenance requests. Property
+        managers get a dashboard of occupancy, rent collected and overdue accounts, a filterable rent roll,
+        lease and tenant management, and a maintenance queue across every property. Sign-up is invite-only, and
+        role-based access control keeps each tenant to their own lease, payments and requests.
       </p>
 
       <h2>My Role</h2>
       <p>
-        Project manager for the student development team. I organized the team's workflow, assigned and
-        tracked tasks, and kept the project on schedule as we built the app for the client. Alongside that,
-        I independently designed, built, and maintain the locally-hosted server that powers the app, handling
-        secure data storage and retrieval for the full rental portfolio.
+        Project manager and forward-deployed engineer for the student development team. I organized the
+        team&rsquo;s workflow, assigned and tracked tasks, and kept the project on schedule. I mentored the
+        developers and answered their technical questions, and I was the bridge between the client and the
+        team: explaining technical concepts to the client in plain terms and turning the client&rsquo;s
+        priorities into work the team could build. Alongside that, I designed, built, and maintain the
+        locally-hosted server that runs the portal, handling secure data storage and retrieval for the full
+        rental portfolio.
       </p>
 
       <h2>Tech Stack</h2>
       <div class="tag-row">
-        <span class="tag">Full Stack</span>
-        <span class="tag">Mobile</span>
-        <span class="tag">Backend</span>
-        <span class="tag">Authentication</span>
+        <span class="tag">React 19 / Vite</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Node.js / Express 5</span>
+        <span class="tag">PostgreSQL 16</span>
+        <span class="tag">JWT Auth / RBAC</span>
+        <span class="tag">Plaid</span>
+        <span class="tag">Vitest</span>
+        <span class="tag">Docker</span>
       </div>
-      <!-- TODO: list the specific frameworks/languages used (e.g. React Native, Node, database) -->
+
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <div class="gallery-col">
+          <figure>
+            <img src="../assets/summit/Summit_Dashboard.jpg" alt="Property manager dashboard with occupancy, rent collected, overdue accounts and open maintenance" loading="lazy" />
+            <figcaption>Manager dashboard: occupancy, rent collected, and what needs attention.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/summit/Summit_RentRoll.jpg" alt="Rent roll listing every unit, resident, rent, balance and lease status" loading="lazy" />
+            <figcaption>Rent roll with filters for units that owe rent, are paid up, or are vacant.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/summit/Summit_Maintenance.jpg" alt="Maintenance queue with new and in-progress requests across properties" loading="lazy" />
+            <figcaption>Maintenance queue across every property.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery-col">
+          <figure>
+            <img src="../assets/summit/Summit_TenantHome.jpg" alt="Resident home screen showing rent due, recent activity, open maintenance and notices" loading="lazy" />
+            <figcaption>Resident home: rent due, recent activity, requests and notices.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/summit/Summit_PayRent.jpg" alt="Pay rent screen with a bank account linked through Plaid" loading="lazy" />
+            <figcaption>Paying rent from a bank account linked through Plaid.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/summit/Summit_Ledger.jpg" alt="Resident rent ledger of charges and payments with running balance" loading="lazy" />
+            <figcaption>The resident&rsquo;s full rent ledger with a running balance.</figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </main>
 

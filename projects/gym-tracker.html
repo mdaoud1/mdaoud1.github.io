@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gym Tracker — Mohammad Daoud</title>
+  <meta name="description" content="Gym Tracker: a phone-first workout logger PWA built with React, TypeScript and Supabase, using Claude Code." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="container">
+      <a class="brand" href="../index.html#top">Mohammad Daoud</a>
+      <div class="nav-links" data-nav-links>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#education">Education</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <a class="btn btn-primary nav-resume" href="../resume.pdf" download>&#8681; Résumé</a>
+        <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span class="icon-moon">&#9789;</span><span class="icon-sun">&#9728;</span>
+        </button>
+        <button class="nav-toggle" data-nav-toggle aria-label="Toggle navigation menu" aria-expanded="false" title="Menu">&#9776;</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="project-header">
+      <a class="back-link" href="../index.html#projects">&larr; Back to projects</a>
+      <h1>Gym Tracker — Workout Logger</h1>
+      <p class="project-meta">Personal Project · Dec 2026 · React, TypeScript, Supabase, Claude Code</p>
+      <img class="hero-image" src="../assets/gymtracker/GymTracker_Hero.jpg" alt="Gym Tracker on iPhone: today's split day, a workout in progress with the rest timer, and a bench press progress chart" />
+    </header>
+
+    <div class="link-row">
+      <a class="btn" href="https://github.com/mdaoud1/gym-tracker" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      <a class="btn" href="https://gym-tracker-ruddy-tau.vercel.app/demo" target="_blank" rel="noopener noreferrer">Try the Live Demo</a>
+    </div>
+
+    <div class="project-body">
+      <h2>Overview</h2>
+      <p>
+        Gym Tracker is a phone-first workout logger I built to replace the notes and spreadsheets I used at the
+        gym, and I use it every day. It installs to the iPhone home screen as a progressive web app, and logging a
+        set takes one or two taps. Each exercise shows what I lifted last time and my heaviest set ever; personal
+        records (heaviest weight, most reps, 1RM) are detected automatically as I log; a rest/active timer keeps
+        running even if the phone is locked or the app is closed; and charts track my top set and body weight over
+        time. All data lives in Postgres on Supabase, with Row Level Security so every user only ever sees their
+        own data.
+      </p>
+
+      <h2>My Role</h2>
+      <p>
+        I built this solo, acting as product owner and architect while directing Claude Code to write the code.
+        I wrote the project brief: the data model, the feature list, and a layered architecture whose pure
+        TypeScript domain layer (PR detection, timer math, split rotation) can be ported one-to-one to a planned
+        native SwiftUI app. I ran the build in seven phases with Matt Pocock&rsquo;s agent skills: each phase
+        became a written spec, then small tickets with acceptance criteria, then code on an integration branch.
+        I reviewed every phase, tested it on my iPhone before merging, and approved every database migration.
+        The result has 400+ unit tests, database contract tests for RLS, and CI on every push.
+      </p>
+
+      <h2>Tech Stack</h2>
+      <div class="tag-row">
+        <span class="tag">React 19</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Vite</span>
+        <span class="tag">PWA</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">Supabase (Postgres, Auth, RLS)</span>
+        <span class="tag">Recharts</span>
+        <span class="tag">Vitest</span>
+        <span class="tag">Vercel</span>
+        <span class="tag">Claude Code</span>
+      </div>
+
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <div class="gallery-col">
+          <figure>
+            <img src="../assets/gymtracker/GymTracker_Today.jpg" alt="Today screen suggesting the next day of a push/pull/legs split" loading="lazy" />
+            <figcaption>Today suggests the next day in your split rotation.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/gymtracker/GymTracker_History.jpg" alt="A finished leg workout with warm-ups greyed out and 1RM and Heaviest PR badges" loading="lazy" />
+            <figcaption>Finished workouts with automatic PR badges.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery-col">
+          <figure>
+            <img src="../assets/gymtracker/GymTracker_Workout.jpg" alt="Workout in progress: rest timer, last time and heaviest ever, and logged sets" loading="lazy" />
+            <figcaption>Logging a workout: rest/active timer, last time and heaviest ever.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/gymtracker/GymTracker_Progress.jpg" alt="Bench press PR list and top-set progress chart" loading="lazy" />
+            <figcaption>Per-exercise PRs and top-set progress over time.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery-col">
+          <figure>
+            <img src="../assets/gymtracker/GymTracker_Exercise.jpg" alt="Exercise library detail page for the barbell bench press" loading="lazy" />
+            <figcaption>800+ built-in exercises with images and instructions.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/gymtracker/GymTracker_BodyWeight.jpg" alt="Body weight log with a trend chart" loading="lazy" />
+            <figcaption>Body weight log and trend line.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer container">
+    <div>&copy; <span data-year></span> Mohammad Daoud</div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -451,3 +451,27 @@ h1, h2, h3 { line-height: 1.2; }
   .skills-grid { grid-template-columns: 1fr; }
   .gallery { flex-direction: column; }
 }
+
+/* ---------- Project feature rows (screenshot beside its description) ---------- */
+.feature-row {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin: 20px 0 32px;
+}
+.feature-row:nth-of-type(even) { flex-direction: row-reverse; }
+.feature-row img {
+  width: 220px;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-raised);
+  display: block;
+}
+.feature-row > div { flex: 1; min-width: 0; }
+.feature-row h3 { font-size: 17px; margin: 4px 0 10px; }
+@media (max-width: 640px) {
+  .feature-row,
+  .feature-row:nth-of-type(even) { flex-direction: column; }
+  .feature-row img { width: min(100%, 320px); }
+}

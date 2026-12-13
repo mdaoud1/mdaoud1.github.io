@@ -48,24 +48,75 @@
     <div class="project-body">
       <h2>Overview</h2>
       <p>
-        Gym Tracker is a phone-first workout logger I built to replace the notes and spreadsheets I used at the
-        gym, and I use it every day. It installs to the iPhone home screen as a progressive web app, and logging a
-        set takes one or two taps. Each exercise shows what I lifted last time and my heaviest set ever; personal
-        records (heaviest weight, most reps, 1RM) are detected automatically as I log; a rest/active timer keeps
-        running even if the phone is locked or the app is closed; and charts track my top set and body weight over
-        time. All data lives in Postgres on Supabase, with Row Level Security so every user only ever sees their
-        own data.
+        A workout logger for the iPhone where logging a set takes one or two taps. I built it to replace the notes
+        and spreadsheets I used at the gym, and I use it every day. It installs straight from Safari
+        (Share &rarr; Add to Home Screen) and runs full screen like a native app. The live demo signs you into an
+        account with nine weeks of push/pull/legs history.
       </p>
 
-      <h2>My Role</h2>
+      <h2>How It Works</h2>
+        <div class="feature-row">
+          <img src="../assets/gymtracker/GymTracker_Today.jpg" alt="Today screen suggesting the next day of a push/pull/legs split" loading="lazy" />
+          <div>
+            <h3>Plan your split</h3>
+            <p>Build any split (push/pull/legs, Arnold, bro split, your own) with days, exercises and target sets &times; reps.
+            Mark one as active and <strong>Today</strong> suggests the next day in your rotation: whatever comes after
+            your last finished workout, not a fixed weekday.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <img src="../assets/gymtracker/GymTracker_Workout.jpg" alt="Workout in progress: rest timer, last time and heaviest ever, and logged sets" loading="lazy" />
+          <div>
+            <h3>Log a workout</h3>
+            <p>Start from today&rsquo;s split day or an empty workout. Each set is weight &times; reps with optional RPE;
+            new sets prefill from the one before, &minus;/+ buttons step 5&nbsp;lb, and any set can be edited inline.
+            Every exercise shows <strong>Last time</strong> and <strong>Heaviest ever</strong> while you log.</p>
+            <p>One button switches the timer between <strong>REST</strong> and <strong>ACTIVE</strong>. Lock the phone or
+            close the app and the times are still right, and the workout picks up where you left off. With bad gym
+            signal, sets show up instantly and keep retrying in the background.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <img src="../assets/gymtracker/GymTracker_History.jpg" alt="A finished leg workout with warm-ups greyed out and 1RM and Heaviest PR badges" loading="lazy" />
+          <div>
+            <h3>Automatic PRs</h3>
+            <p>Working sets are checked as you log for three records: heaviest weight, most reps at a weight, and
+            heaviest single (1RM). The set gets a badge; tap it to see every record it holds. Warm-ups are greyed out
+            and never count.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <img src="../assets/gymtracker/GymTracker_Progress.jpg" alt="Bench press PR list and top-set progress chart" loading="lazy" />
+          <div>
+            <h3>Track progress</h3>
+            <p>Each exercise has a PR list and a chart of your top set per workout over time; tap a point to see
+            weight &times; reps and the date. Compound lifts keep a dated history of their 1RMs.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <img src="../assets/gymtracker/GymTracker_Exercise.jpg" alt="Exercise library detail page for the barbell bench press" loading="lazy" />
+          <div>
+            <h3>Exercise library</h3>
+            <p>800+ built-in exercises with pictures and instructions, searchable and filterable by muscle. Add your
+            own, or duplicate a built-in to tweak it.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <img src="../assets/gymtracker/GymTracker_BodyWeight.jpg" alt="Body weight log with a trend chart" loading="lazy" />
+          <div>
+            <h3>Body weight</h3>
+            <p>Log your body weight on any day and watch the trend line. Everything is in pounds, and you can export
+            all your data as JSON at any time.</p>
+          </div>
+        </div>
+
+      <h2>How I Built It</h2>
       <p>
-        I built this solo, acting as product owner and architect while directing Claude Code to write the code.
-        I wrote the project brief: the data model, the feature list, and a layered architecture whose pure
-        TypeScript domain layer (PR detection, timer math, split rotation) can be ported one-to-one to a planned
-        native SwiftUI app. I ran the build in seven phases with Matt Pocock&rsquo;s agent skills: each phase
-        became a written spec, then small tickets with acceptance criteria, then code on an integration branch.
-        I reviewed every phase, tested it on my iPhone before merging, and approved every database migration.
-        The result has 400+ unit tests, database contract tests for RLS, and CI on every push.
+        I built it solo as product owner and architect, directing Claude Code to write the code from a project
+        brief I wrote. It runs on Supabase Postgres with Row Level Security, so every user only sees their own
+        data, and the core logic is plain TypeScript ready to port to a native SwiftUI app. It has 400+ unit tests
+        and CI on every push. The full story is in the
+        <a href="https://github.com/mdaoud1/gym-tracker/blob/main/docs/development.md" target="_blank" rel="noopener noreferrer">development notes</a>.
       </p>
 
       <h2>Tech Stack</h2>
@@ -80,40 +131,6 @@
         <span class="tag">Vitest</span>
         <span class="tag">Vercel</span>
         <span class="tag">Claude Code</span>
-      </div>
-
-      <h2>Gallery</h2>
-      <div class="gallery">
-        <div class="gallery-col">
-          <figure>
-            <img src="../assets/gymtracker/GymTracker_Today.jpg" alt="Today screen suggesting the next day of a push/pull/legs split" loading="lazy" />
-            <figcaption>Today suggests the next day in your split rotation.</figcaption>
-          </figure>
-          <figure>
-            <img src="../assets/gymtracker/GymTracker_History.jpg" alt="A finished leg workout with warm-ups greyed out and 1RM and Heaviest PR badges" loading="lazy" />
-            <figcaption>Finished workouts with automatic PR badges.</figcaption>
-          </figure>
-        </div>
-        <div class="gallery-col">
-          <figure>
-            <img src="../assets/gymtracker/GymTracker_Workout.jpg" alt="Workout in progress: rest timer, last time and heaviest ever, and logged sets" loading="lazy" />
-            <figcaption>Logging a workout: rest/active timer, last time and heaviest ever.</figcaption>
-          </figure>
-          <figure>
-            <img src="../assets/gymtracker/GymTracker_Progress.jpg" alt="Bench press PR list and top-set progress chart" loading="lazy" />
-            <figcaption>Per-exercise PRs and top-set progress over time.</figcaption>
-          </figure>
-        </div>
-        <div class="gallery-col">
-          <figure>
-            <img src="../assets/gymtracker/GymTracker_Exercise.jpg" alt="Exercise library detail page for the barbell bench press" loading="lazy" />
-            <figcaption>800+ built-in exercises with images and instructions.</figcaption>
-          </figure>
-          <figure>
-            <img src="../assets/gymtracker/GymTracker_BodyWeight.jpg" alt="Body weight log with a trend chart" loading="lazy" />
-            <figcaption>Body weight log and trend line.</figcaption>
-          </figure>
-        </div>
       </div>
     </div>
   </main>

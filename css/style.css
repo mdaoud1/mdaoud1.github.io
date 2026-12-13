@@ -470,8 +470,11 @@ h1, h2, h3 { line-height: 1.2; }
 }
 .feature-row > div { flex: 1; min-width: 0; }
 .feature-row h3 { font-size: 17px; margin: 4px 0 10px; }
+/* Wide (desktop) screenshots get more room than phone screenshots. */
+.feature-row.wide img { width: 55%; }
 @media (max-width: 640px) {
   .feature-row,
   .feature-row:nth-of-type(even) { flex-direction: column; }
   .feature-row img { width: min(100%, 320px); }
+  .feature-row.wide img { width: 100%; }
 }

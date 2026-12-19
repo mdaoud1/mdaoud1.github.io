@@ -37,7 +37,7 @@
       <a class="back-link" href="../index.html#projects">&larr; Back to projects</a>
       <h1>Gym Tracker — Workout Logger</h1>
       <p class="project-meta">Personal Project · Dec 2026 · React, TypeScript, Supabase, Claude Code</p>
-      <img class="hero-image" src="../assets/gymtracker/GymTracker_Hero.jpg" alt="Gym Tracker on iPhone: today's split day, a workout in progress with the rest timer, and a bench press progress chart" />
+      <img class="hero-image" src="../assets/gymtracker/GymTracker_Hero.jpg" alt="Gym Tracker on iPhone: today's split day, a workout in progress with the rest timer and a PR badge, and a bench press progress chart" />
     </header>
 
     <div class="link-row">
@@ -60,20 +60,23 @@
           <div>
             <h3>Plan your split</h3>
             <p>Build any split (push/pull/legs, Arnold, bro split, your own) with days, exercises and target sets &times; reps.
-            Mark one as active and <strong>Today</strong> suggests the next day in your rotation: whatever comes after
-            your last finished workout, not a fixed weekday.</p>
+            Mark one as active and the big <strong>+</strong> in the middle of the tab bar suggests the next day in your
+            rotation: whatever comes after your last finished workout, not a fixed weekday.</p>
           </div>
         </div>
         <div class="feature-row">
-          <img src="../assets/gymtracker/GymTracker_Workout.jpg" alt="Workout in progress: rest timer, last time and heaviest ever, and logged sets" loading="lazy" />
+          <img src="../assets/gymtracker/GymTracker_Workout.jpg" alt="Workout in progress: rest timer, last time and heaviest ever, a note on the exercise, and logged sets with a PR badge" loading="lazy" />
           <div>
             <h3>Log a workout</h3>
             <p>Start from today&rsquo;s split day or an empty workout. Each set is weight &times; reps with optional RPE;
             new sets prefill from the one before, &minus;/+ buttons step 5&nbsp;lb, and any set can be edited inline.
-            Every exercise shows <strong>Last time</strong> and <strong>Heaviest ever</strong> while you log.</p>
+            Every exercise shows <strong>Last time</strong> and <strong>Heaviest ever</strong> while you log, and can
+            carry a note (&ldquo;pause the first rep&rdquo;) that shows up under Last time next session. Press and hold
+            an exercise to drag it to a new place.</p>
             <p>One button switches the timer between <strong>REST</strong> and <strong>ACTIVE</strong>. Lock the phone or
-            close the app and the times are still right, and the workout picks up where you left off. With bad gym
-            signal, sets show up instantly and keep retrying in the background.</p>
+            close the app and the times are still right, and the workout picks up where you left off: the + turns into
+            a stopwatch that takes you straight back to it. With bad gym signal, sets show up instantly and keep
+            retrying in the background.</p>
           </div>
         </div>
         <div class="feature-row">
@@ -102,6 +105,17 @@
           </div>
         </div>
         <div class="feature-row">
+          <img src="../assets/gymtracker/GymTracker_Import.jpg" alt="Import workouts screen with Copy AI prompt, Download example CSV and a paste box" loading="lazy" />
+          <div>
+            <h3>Bring your old log</h3>
+            <p>Years of workouts in a spreadsheet or the Notes app don&rsquo;t have to stay there. <strong>Copy AI
+            prompt</strong> gives ChatGPT, Claude or Gemini instructions to turn any old log into one simple CSV; the
+            app checks every row, matches each exercise name to the library (you confirm or pick another), converts
+            kg files to pounds, and warns about dates you already logged. Imported workouts count toward Last time,
+            PRs and charts, and a whole import can be undone if it went wrong.</p>
+          </div>
+        </div>
+        <div class="feature-row">
           <img src="../assets/gymtracker/GymTracker_BodyWeight.jpg" alt="Body weight log with a trend chart" loading="lazy" />
           <div>
             <h3>Body weight</h3>
@@ -114,7 +128,7 @@
       <p>
         I built it solo as product owner and architect, directing Claude Code to write the code from a project
         brief I wrote. It runs on Supabase Postgres with Row Level Security, so every user only sees their own
-        data, and the core logic is plain TypeScript ready to port to a native SwiftUI app. It has 400+ unit tests
+        data, and the core logic is plain TypeScript ready to port to a native SwiftUI app. It has 600+ unit tests
         and CI on every push. The full story is in the
         <a href="https://github.com/mdaoud1/gym-tracker/blob/main/docs/development.md" target="_blank" rel="noopener noreferrer">development notes</a>.
       </p>
